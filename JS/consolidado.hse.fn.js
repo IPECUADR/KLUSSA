@@ -553,7 +553,11 @@ function mostrarVistaPreviaInicial(json) {
     );
 
     mostrarTarjetasIniciales(indicadores);
-    mostrarResumenInicial(filtros, totalRegistros);
+    mostrarResumenGeneral(
+        filtros,
+        indicadores,
+        totalRegistros
+    );
 
     mostrarTablaResiduosPeligrosos(residuosPeligrosos);
 
@@ -940,60 +944,351 @@ function mostrarTarjetasIniciales(indicadores) {
         .html(contenido);
 }
 
-//Funcion para mostrar el resumen inicial del consolidado por Victor Alvarez
-function mostrarResumenInicial(filtros, totalRegistros = 0) {
+//Funcion para mostrar el resumen general del consolidado por Victor Alvarez
+function mostrarResumenGeneral(
+    filtros,
+    indicadores,
+    totalRegistros
+) {
+
+    const formatoNumero = function (valor) {
+
+        return Number(valor || 0).toLocaleString(
+            'es-EC',
+            {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }
+        );
+    };
+
+    const obtenerCantidad = function (indicador) {
+
+        return Number(
+            indicador?.cantidad || 0
+        );
+    };
+
+    const crearEstado = function (cantidad) {
+
+        if (cantidad > 0) {
+            return `
+              <span
+                class="badge bg-success rounded-pill"
+              >
+                Con información
+              </span>
+            `;
+        }
+
+        return `
+          <span
+            class="badge bg-secondary rounded-pill"
+          >
+            Sin registros
+          </span>
+        `;
+    };
+
+    const residuosPeligrosos =
+        indicadores.residuos_peligrosos || {};
+
+    const residuosNoPeligrosos =
+        indicadores.residuos_no_peligrosos || {};
+
+    const aguaSedes =
+        indicadores.agua_sedes || {};
+
+    const aguaPozos =
+        indicadores.agua_pozos || {};
+
+    const energia =
+        indicadores.energia || {};
+
+    const aditivos =
+        indicadores.aditivos || {};
+
+    const combustible =
+        indicadores.combustible || {};
+
+    const filasResumen = [
+        {
+            indicador: 'Residuos peligrosos',
+            icono: 'fa-dumpster-fire',
+            color: 'danger',
+            cantidad: obtenerCantidad(
+                residuosPeligrosos
+            ),
+            totales:
+                `${formatoNumero(
+                    residuosPeligrosos.totales
+                        ?.kilogramos
+                )} kg | ` +
+                `${formatoNumero(
+                    residuosPeligrosos.totales
+                        ?.toneladas
+                )} ton | ` +
+                `${formatoNumero(
+                    residuosPeligrosos.totales
+                        ?.litros
+                )} L | ` +
+                `${formatoNumero(
+                    residuosPeligrosos.totales
+                        ?.galones
+                )} gal`
+        },
+        {
+            indicador: 'Residuos no peligrosos',
+            icono: 'fa-recycle',
+            color: 'success',
+            cantidad: obtenerCantidad(
+                residuosNoPeligrosos
+            ),
+            totales:
+                `${formatoNumero(
+                    residuosNoPeligrosos.totales
+                        ?.kilogramos
+                )} kg | ` +
+                `${formatoNumero(
+                    residuosNoPeligrosos.totales
+                        ?.toneladas
+                )} ton | ` +
+                `${formatoNumero(
+                    residuosNoPeligrosos.totales
+                        ?.litros
+                )} L | ` +
+                `${formatoNumero(
+                    residuosNoPeligrosos.totales
+                        ?.galones
+                )} gal`
+        },
+        {
+            indicador: 'Agua Sedes',
+            icono: 'fa-tint',
+            color: 'primary',
+            cantidad: obtenerCantidad(
+                aguaSedes
+            ),
+            totales:
+                `${formatoNumero(
+                    aguaSedes.totales
+                        ?.metros_cubicos
+                )} m³ | ` +
+                `${formatoNumero(
+                    aguaSedes.totales
+                        ?.litros
+                )} L`
+        },
+        {
+            indicador: 'Agua Pozos',
+            icono: 'fa-shower',
+            color: 'info',
+            cantidad: obtenerCantidad(
+                aguaPozos
+            ),
+            totales:
+                `${formatoNumero(
+                    aguaPozos.totales
+                        ?.metros_cubicos
+                )} m³ | ` +
+                `${formatoNumero(
+                    aguaPozos.totales
+                        ?.litros
+                )} L`
+        },
+        {
+            indicador: 'Energía',
+            icono: 'fa-charging-station',
+            color: 'warning',
+            cantidad: obtenerCantidad(
+                energia
+            ),
+            totales:
+                `${formatoNumero(
+                    energia.totales?.kwh
+                )} kWh`
+        },
+        {
+            indicador: 'Aditivos',
+            icono: 'fa-vial',
+            color: 'secondary',
+            cantidad: obtenerCantidad(
+                aditivos
+            ),
+            totales:
+                `${formatoNumero(
+                    aditivos.totales
+                        ?.kilogramos
+                )} kg | ` +
+                `${formatoNumero(
+                    aditivos.totales
+                        ?.litros
+                )} L`
+        },
+        {
+            indicador: 'Combustible',
+            icono: 'fa-gas-pump',
+            color: 'dark',
+            cantidad: obtenerCantidad(
+                combustible
+            ),
+            totales:
+                `${formatoNumero(
+                    combustible.totales
+                        ?.galones
+                )} gal | ` +
+                `${formatoNumero(
+                    combustible.totales
+                        ?.litros
+                )} L`
+        }
+    ];
+
+    const filasHtml = filasResumen.map(
+        function (fila) {
+
+            const textoRegistros =
+                `${fila.cantidad} registro` +
+                `${fila.cantidad === 1 ? '' : 's'}`;
+
+            return `
+              <tr>
+
+                <td>
+                  <div
+                    class="d-flex align-items-center gap-2"
+                  >
+                    <span class="text-${fila.color}">
+                      <i class="fas ${fila.icono}"></i>
+                    </span>
+
+                    <span class="fw-semibold">
+                      ${fila.indicador}
+                    </span>
+                  </div>
+                </td>
+
+                <td class="text-center">
+                  ${textoRegistros}
+                </td>
+
+                <td>
+                  ${fila.totales}
+                </td>
+
+                <td class="text-center">
+                  ${crearEstado(fila.cantidad)}
+                </td>
+
+              </tr>
+            `;
+        }
+    ).join('');
+
+    const indicadoresConDatos =
+        filasResumen.filter(
+            function (fila) {
+                return fila.cantidad > 0;
+            }
+        ).length;
 
     $('#tabla_resumen_consolidado').html(`
-        <div class="table-responsive rounded-3" >
+      <div class="mb-3">
 
-            <table class="table table-hover align-middle mb-0">
+        <div class="row g-3">
 
-                <thead class="table-dark">
-                    <tr>
-                        <th>Período</th>
-                        <th>Proyecto</th>
-                        <th class="text-center">
-                            Indicadores
-                        </th>
-                        <th class="text-center">
-                            Registros
-                        </th>
-                    </tr>
-                </thead>
+          <div class="col-12 col-md-4">
+            <div
+              class="border rounded-4 p-3 h-100 bg-light"
+            >
+              <small class="text-muted d-block">
+                Período consultado
+              </small>
 
-                <tbody>
-                    <tr>
-                        <td>
-                            ${filtros.nombre_mes || ''}
-                            ${filtros.anio || ''}
-                        </td>
+              <span class="fw-bold">
+                ${filtros.nombre_mes || ''}
+                ${filtros.anio || ''}
+              </span>
+            </div>
+          </div>
 
-                        <td>
-                            ${filtros.nombre_proyecto ||
+          <div class="col-12 col-md-4">
+            <div
+              class="border rounded-4 p-3 h-100 bg-light"
+            >
+              <small class="text-muted d-block">
+                Proyecto
+              </small>
+
+              <span class="fw-bold">
+                ${filtros.nombre_proyecto ||
         'TODOS LOS PROYECTOS'
         }
-                        </td>
+              </span>
+            </div>
+          </div>
 
-                        <td class="text-center">
-                            7
-                        </td>
+          <div class="col-12 col-md-4">
+            <div
+              class="border rounded-4 p-3 h-100 bg-light"
+            >
+              <small class="text-muted d-block">
+                Cobertura
+              </small>
 
-                        <td class="text-center">
-                            ${totalRegistros}
-                        </td>
-                    </tr>
-                </tbody>
+              <span class="fw-bold">
+                ${indicadoresConDatos} de 7 indicadores
+              </span>
+            </div>
+          </div>
 
-            </table>
-
-    </div>
-
-        <div class="alert alert-warning mt-3 mb-0">
-            <i class="fas fa-tools me-2"></i>
-            La estructura de la vista previa está lista.
-            En el siguiente paso se cargarán los registros
-            reales de cada indicador.
         </div>
+
+      </div>
+
+      <div class="table-responsive rounded-3">
+
+        <table
+          class="table table-hover align-middle mb-0"
+        >
+
+          <thead class="table-dark">
+            <tr>
+              <th>Indicador</th>
+              <th class="text-center">
+                Registros
+              </th>
+              <th>Totales por unidad</th>
+              <th class="text-center">
+                Estado
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            ${filasHtml}
+          </tbody>
+
+          <tfoot>
+            <tr class="fw-bold table-primary">
+              <td>
+                TOTAL GENERAL DE REGISTROS
+              </td>
+
+              <td class="text-center">
+                ${totalRegistros}
+              </td>
+
+              <td colspan="2">
+                Las cantidades se mantienen separadas
+                según su unidad de medida.
+              </td>
+            </tr>
+          </tfoot>
+
+        </table>
+
+      </div>
     `);
 }
 

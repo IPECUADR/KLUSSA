@@ -12,7 +12,7 @@
         <div class="card-body text-white py-4 px-4">
           <div class="col-md-12">
             <h4 class="fw-semibold mb-1">
-              CONSUMO DE AGUA POZOS
+              CONSUMO DE AGUA DE PERFORACIÓN
             </h4>
 
           </div>
@@ -127,7 +127,7 @@
             <div>
               <h6 class="fw-bold mb-1">
                 <i class="fas fa-calculator me-2 text-primary"></i>
-                Resumen de consumo de agua
+                Resumen de consumo de agua de perforación
               </h6>
 
               <small class="text-muted">

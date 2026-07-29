@@ -10,7 +10,7 @@ $llenar_tabla = isset($_POST['data'])
 
 
 // BOM UTF-8
-echo "\xEF\xBB\xBF"; 
+echo "\xEF\xBB\xBF";
 ?>
 
 <style>
@@ -106,12 +106,12 @@ echo "\xEF\xBB\xBF";
             <th>N° MANIFIESTO</th>
             <th>ENTREGADO POR<br>(NOMBRE Y APELLIDO)</th>
             <th>PROYECTO</th>
-            
+
         </tr>
     </thead>
 
     <tbody>
-        <?php foreach($llenar_tabla as $item): ?>
+        <?php foreach ($llenar_tabla as $item): ?>
             <tr>
                 <td><?= $item['fc_disp'] ?></td>
                 <td><?= $item['mes_res'] ?></td>
@@ -123,11 +123,19 @@ echo "\xEF\xBB\xBF";
                 <td><?= $item['ct_gl'] ?></td>
                 <td><?= $item['ubicacion'] ?></td>
                 <td><?= $item['serie_maquina'] ?></td>
-           
+
                 <td><?= $item['clf_desechos'] ?></td>
-                <td><?= $item['CRTIB'] ?></td>
+                <td><?= htmlspecialchars(
+                        (string) (
+                            $item['CRTIB'] ??
+                            $item['cretib'] ??
+                            'SIN REGISTRAR'
+                        ),
+                        ENT_QUOTES,
+                        'UTF-8'
+                    ) ?></td>
                 <td><?= $item['clf_sis_r'] ?></td>
-               
+
                 <td><?= $item['gestor_res'] ?></td>
                 <td><?= $item['mnft'] ?></td>
                 <td><?= $item['resp_des'] ?></td>

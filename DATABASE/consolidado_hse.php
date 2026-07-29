@@ -1,10 +1,17 @@
 <?php
 
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
 
-require('../CONFIG/sys.res.con.php');
+require_once('../CONFIG/sys.res.con.php');
 
-header('Content-Type: application/json; charset=utf-8');
+if (
+    !defined('CONSOLIDADO_HSE_RETORNAR_DATOS') ||
+    CONSOLIDADO_HSE_RETORNAR_DATOS !== true
+) {
+    header('Content-Type: application/json; charset=utf-8');
+}
 
 if (!isset($_SESSION['user']) || empty($_SESSION['user'])) {
     echo json_encode(
@@ -1595,70 +1602,81 @@ $totalesResiduosNoPeligrosos['galones'] =
         2
     );
 
-echo json_encode(
-    array(
-        'err' => false,
-        'status' => 'success',
-        'mensaje' => 'Filtros validados correctamente.',
-        'filtros' => array(
-            'anio' => $anio,
-            'mes' => $mes,
-            'nombre_mes' => trim($nombreMes),
-            'proyecto' => $idProyecto,
-            'nombre_proyecto' => $nombreProyecto
-        ),
-        'total_registros' => count($aguaSedes) + count($aguaPozos) + count($energia) + count($aditivos) + count($combustible) + count($residuosPeligrosos) + count($residuosNoPeligrosos),
-        'indicadores' => array(
-            'residuos_peligrosos' => array(
-                'cantidad' =>
-                count($residuosPeligrosos),
-
-                'totales' =>
-                $totalesResiduosPeligrosos,
-
-                'registros' =>
-                $residuosPeligrosos
-            ),
-
-            'residuos_no_peligrosos' => array(
-                'cantidad' =>
-                count($residuosNoPeligrosos),
-
-                'totales' =>
-                $totalesResiduosNoPeligrosos,
-
-                'registros' =>
-                $residuosNoPeligrosos
-            ),
-            'agua_sedes' => array(
-                'cantidad' => count($aguaSedes),
-                'totales' => $totalesAguaSedes,
-                'registros' => $aguaSedes
-            ),
-            'agua_pozos' => array(
-                'cantidad' => count($aguaPozos),
-                'totales' => $totalesAguaPozos,
-                'registros' => $aguaPozos
-            ),
-            'energia' => array(
-                'cantidad' => count($energia),
-                'totales' => array(
-                    'kwh' => $totalEnergiaKwh
-                ),
-                'registros' => $energia
-            ),
-            'aditivos' => array(
-                'cantidad' => count($aditivos),
-                'totales' => $totalesAditivos,
-                'registros' => $aditivos
-            ),
-            'combustible' => array(
-                'cantidad' => count($combustible),
-                'totales' => $totalesCombustible,
-                'registros' => $combustible
-            )
-        )
+$respuestaConsolidado = array(
+    'err' => false,
+    'status' => 'success',
+    'mensaje' => 'Filtros validados correctamente.',
+    'filtros' => array(
+        'anio' => $anio,
+        'mes' => $mes,
+        'nombre_mes' => trim($nombreMes),
+        'proyecto' => $idProyecto,
+        'nombre_proyecto' => $nombreProyecto
     ),
+    'total_registros' => count($aguaSedes) + count($aguaPozos) + count($energia) + count($aditivos) + count($combustible) + count($residuosPeligrosos) + count($residuosNoPeligrosos),
+    'indicadores' => array(
+        'residuos_peligrosos' => array(
+            'cantidad' =>
+            count($residuosPeligrosos),
+
+            'totales' =>
+            $totalesResiduosPeligrosos,
+
+            'registros' =>
+            $residuosPeligrosos
+        ),
+
+        'residuos_no_peligrosos' => array(
+            'cantidad' =>
+            count($residuosNoPeligrosos),
+
+            'totales' =>
+            $totalesResiduosNoPeligrosos,
+
+            'registros' =>
+            $residuosNoPeligrosos
+        ),
+        'agua_sedes' => array(
+            'cantidad' => count($aguaSedes),
+            'totales' => $totalesAguaSedes,
+            'registros' => $aguaSedes
+        ),
+        'agua_pozos' => array(
+            'cantidad' => count($aguaPozos),
+            'totales' => $totalesAguaPozos,
+            'registros' => $aguaPozos
+        ),
+        'energia' => array(
+            'cantidad' => count($energia),
+            'totales' => array(
+                'kwh' => $totalEnergiaKwh
+            ),
+            'registros' => $energia
+        ),
+        'aditivos' => array(
+            'cantidad' => count($aditivos),
+            'totales' => $totalesAditivos,
+            'registros' => $aditivos
+        ),
+        'combustible' => array(
+            'cantidad' => count($combustible),
+            'totales' => $totalesCombustible,
+            'registros' => $combustible
+        )
+    )
+);
+
+if (
+    defined('CONSOLIDADO_HSE_RETORNAR_DATOS') &&
+    CONSOLIDADO_HSE_RETORNAR_DATOS === true
+) {
+    mysqli_close($con);
+
+    return $respuestaConsolidado;
+}
+
+echo json_encode(
+    $respuestaConsolidado,
     JSON_UNESCAPED_UNICODE
 );
 

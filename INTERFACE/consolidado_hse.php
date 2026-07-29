@@ -229,7 +229,7 @@
                                     data-bs-target="#contenido-agua-pozos"
                                     type="button"
                                     role="tab">
-                                    Agua pozos
+                                    Agua perforación
                                 </button>
                             </li>
 

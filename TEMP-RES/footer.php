@@ -9,7 +9,7 @@
 
 
 <div class="footer-corp">
-    TIC'S KLUANE DRILLING  ECUADOR  © 2025 — Versión 3.0.0 • Desarrollado por Alexander Pérez
+    TIC'S KLUANE DRILLING  ECUADOR  © 2025 — Versión 4.0.0 • Desarrollado por Alexander Pérez
 </div>
 </body>
 </html>

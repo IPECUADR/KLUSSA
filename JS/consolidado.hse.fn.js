@@ -1,3 +1,5 @@
+let filtrosConsolidadoValidos = null;
+
 $(document).ready(function () {
 
     const usuarioSistema = $('#usuario_sistema').val();
@@ -218,6 +220,8 @@ function cargarProyectosConsolidado() {
 
 //Funcion para limpiar la vista previa del consolidado por Victor Alvarez
 function limpiarVistaPreviaConsolidado() {
+
+    filtrosConsolidadoValidos = null;
 
     $('#contenedor_vista_previa').addClass('d-none');
 
@@ -464,6 +468,14 @@ function consultarConsolidadoHse(filtros) {
 function mostrarVistaPreviaInicial(json) {
 
     const filtros = json.filtros || {};
+    filtrosConsolidadoValidos = {
+        anio: filtros.anio,
+        mes: filtros.mes,
+        proyecto:
+            filtros.proyecto === null
+                ? ''
+                : filtros.proyecto
+    };
     const totalRegistros = Number(
         json.total_registros || 0
     );
@@ -573,12 +585,8 @@ function mostrarVistaPreviaInicial(json) {
 
     mostrarTablaCombustible(combustible);
 
-    /*
-     * El botón seguirá deshabilitado hasta que
-     * conectemos los registros reales.
-     */
     $('#btn_excel_consolidado')
-        .prop('disabled', true);
+        .prop('disabled', false);
 
     mensajeConsolidado(
         'Filtros validados correctamente.',
@@ -857,7 +865,7 @@ function mostrarTarjetasIniciales(indicadores) {
                 `${totalLitros} L`
         },
         {
-            titulo: 'Agua pozos',
+            titulo: 'Agua perforación',
             icono: 'fa-shower',
             color: 'info',
             cantidad: Number(aguaPozos.cantidad || 0),
@@ -1080,7 +1088,7 @@ function mostrarResumenGeneral(
                 )} L`
         },
         {
-            indicador: 'Agua Pozos',
+            indicador: 'Agua Perforación',
             icono: 'fa-shower',
             color: 'info',
             cantidad: obtenerCantidad(
@@ -1466,7 +1474,7 @@ function mostrarTablaAguaPozos(aguaPozos) {
             <i class="fas fa-inbox fa-2x mb-3"></i>
 
             <div class="fw-semibold">
-              Sin registros de Agua Pozos
+              Sin registros de Agua Perforación
             </div>
 
             <small>
@@ -2684,6 +2692,58 @@ function mostrarSinRegistros(selector) {
         `);
 }
 
+$(document).on(
+    'click',
+    '#btn_excel_consolidado',
+    function () {
+
+        if (!filtrosConsolidadoValidos) {
+            mensajeConsolidado(
+                'Primero genera la vista previa del consolidado.',
+                'warning'
+            );
+
+            return;
+        }
+
+        const formulario = $('<form>', {
+            method: 'POST',
+            action: '../EXCEL/CONSOLIDADO_HSE.php',
+            target: '_blank'
+        });
+
+        formulario.append(
+            $('<input>', {
+                type: 'hidden',
+                name: 'anio',
+                value:
+                    filtrosConsolidadoValidos.anio
+            })
+        );
+
+        formulario.append(
+            $('<input>', {
+                type: 'hidden',
+                name: 'mes',
+                value:
+                    filtrosConsolidadoValidos.mes
+            })
+        );
+
+        formulario.append(
+            $('<input>', {
+                type: 'hidden',
+                name: 'proyecto',
+                value:
+                    filtrosConsolidadoValidos.proyecto
+            })
+        );
+
+        formulario.appendTo('body');
+        formulario.trigger('submit');
+        formulario.remove();
+    }
+);
 //Funcion para mostrar mensajes de alerta en el consolidado por Victor Alvarez
 function mensajeConsolidado(mensaje, icono) {
 

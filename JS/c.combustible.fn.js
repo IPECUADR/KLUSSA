@@ -81,7 +81,6 @@ function c_com_aut(url, params) {
                 <td>${contador}</td>
                 <td>${item.fc}</td>
                 <td>${item.mes}</td>
-                <td>${item.vehiculo}</td>
                 <td>${item.vh}</td>
                 <td>${item.clf}</td>
                 <td>${item.serie}</td>

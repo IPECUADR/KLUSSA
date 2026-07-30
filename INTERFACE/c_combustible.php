@@ -154,7 +154,6 @@
               <th scope="col" class="px-3 py-3">N°</th>
               <th scope="col" class="px-3 py-3">FC REGISTRO</th>
               <th scope="col" class="px-3 py-3">MES</th>
-              <th scope="col" class="px-3 py-3">MAQUINA</th>
               <th scope="col" class="px-3 py-3">FUENTE</th>
               <th scope="col" class="px-3 py-3">CLF RHOMB</th>
               <th scope="col" class="px-3 py-3">SERIE</th>

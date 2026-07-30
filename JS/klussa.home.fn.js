@@ -325,7 +325,7 @@ function cargar_menu(user_log){
 
 
                                 <div class="col-lg-3 col-md-12 col-sm-12 mt-4 op" id="sec_pz">
-                                        <H3 class="py-3"> CONSUMO POZO </H3>
+                                        <H3 class="py-3"> AGUA PERFORACIÓN </H3>
                                         
                                         <div class="card    shadow-lg roundle"  >
                                             <img src="../IMAGE/pz.png" class="card-img-top p-4" alt="...">

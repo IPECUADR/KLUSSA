@@ -4,15 +4,15 @@
 $(document).ready(function () {
 
 
-  const user_log = $('#usuario_sistema').val();
+    const user_log = $('#usuario_sistema').val();
 
-  if (user_log && user_log.length !== 0) {
-   
-   cargar_opciones(user_log)
+    if (user_log && user_log.length !== 0) {
 
-  } else {
-    console.warn('No se encontró el usuario del sistema.');
-  }
+        cargar_opciones(user_log)
+
+    } else {
+        console.warn('No se encontró el usuario del sistema.');
+    }
 
 
 });
@@ -20,57 +20,59 @@ $(document).ready(function () {
 
 
 
-function cargar_opciones(user_log){
-
-
- 
- 
-
-   
-console.log(user_log);
-
-   
-   
-
-$.ajax({
-  url: '../DATABASE/home_permisos.php',
-  type: 'POST',
-  data:{user_log},
-  success: function(response){
-    var json = JSON.parse(response);
-    console.log(response);
-    // limpieza de seccion
-   $('#datos_user').empty();
-
-// limpieza de menu segun el  tipo de acceso
-  $('#op_menu').empty();
-
-    if(!json.err){
-      var contador=1;
-      $.each(json, function(i,item){
-        if(i!="err"){
-        
-        //administrador
-        
-        if(item.FK_t_user == 1){
- 
- 
-      
+function cargar_opciones(user_log) {
 
 
 
 
 
-                                    
-                                                var codigo =  ` 
-                                                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"> <img src="../IMAGE/us.png" class="user-image rounded-circle shadow" alt="User Image"> <span class="d-none d-md-inline"> `+item.nom_user+ ` `+item.ap_user+`</span> </a>
+
+    console.log(user_log);
+
+
+
+
+    $.ajax({
+        url: '../DATABASE/home_permisos.php',
+        type: 'POST',
+        data: { user_log },
+        success: function (response) {
+            var json = JSON.parse(response);
+            console.log(response);
+            // limpieza de seccion
+            $('#datos_user').empty();
+
+            // limpieza de menu segun el  tipo de acceso
+            $('#op_menu').empty();
+
+            if (!json.err) {
+                var contador = 1;
+                $.each(json, function (i, item) {
+                    if (i != "err") {
+
+                        let menu = '';
+
+                        //administrador
+
+                        if (item.FK_t_user == 1) {
+
+
+
+
+
+
+
+
+
+                            var codigo = ` 
+                                                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"> <img src="../IMAGE/us.png" class="user-image rounded-circle shadow" alt="User Image"> <span class="d-none d-md-inline"> `+ item.nom_user + ` ` + item.ap_user + `</span> </a>
                                                         <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end"> <!--begin::User Image-->
                                                             <li class="user-header text-bg-dark" > <img src="../IMAGE/us.png" class="rounded-circle shadow" alt="User Image">
                                                                 <p id="">
                                                                   
-                                                                    <b>`+item.cargo_user+`
-                                                                    <br><small>`+item.agencia_reg_user+`</small>
-                                                                    <br><small>`+item.username_user+`</small>
+                                                                    <b>`+ item.cargo_user + `
+                                                                    <br><small>`+ item.agencia_reg_user + `</small>
+                                                                    <br><small>`+ item.username_user + `</small>
                                                                 </p>
                                                             </li> <!--end::User Image--> 
                                                             
@@ -83,12 +85,12 @@ $.ajax({
                 
                                                         </ul>
                                                 `;
-                                                
-                                               
 
 
-                                           // opciones administrativas
-                                                menu=  `
+
+
+                            // opciones administrativas
+                            menu = `
                                                 
                                                 
                                           <li class="nav-item"> <a href="#" class="nav-link"> <i class="nav-icon fas fa-user-cog"></i>
@@ -160,13 +162,13 @@ $.ajax({
                                                 
                                                 `;
 
-                          
-                            
- 
- // COLABORADOR
-        }else if(item.FK_t_user == 2){
- 
-                                acciones_klussa_des =`
+
+
+
+                            // COLABORADOR
+                        } else if (item.FK_t_user == 2) {
+
+                            acciones_klussa_des = `
                                     
 
                             <a class="btn shadow col-12 p-2 dropdown-toggle d-flex align-items-center gap-2 ps-2"  href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -231,21 +233,21 @@ $.ajax({
                             
                                 `;
 
-         $('#klussa_ad_des').append(acciones_klussa_des);
+                            $('#klussa_ad_des').append(acciones_klussa_des);
 
- 
- //PROVEEEDOR 
-        }else if(item.FK_t_user == 7){
- 
-                                var codigo =  ` 
-                                                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"> <img src="../IMAGE/us.png" class="user-image rounded-circle shadow" alt="User Image"> <span class="d-none d-md-inline"> `+item.nom_user+ ` `+item.ap_user+`</span> </a>
+
+                            //PROVEEEDOR 
+                        } else if (item.FK_t_user == 7) {
+
+                            var codigo = ` 
+                                                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"> <img src="../IMAGE/us.png" class="user-image rounded-circle shadow" alt="User Image"> <span class="d-none d-md-inline"> `+ item.nom_user + ` ` + item.ap_user + `</span> </a>
                                                         <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end"> <!--begin::User Image-->
                                                             <li class="user-header text-bg-dark" > <img src="../IMAGE/us.png" class="rounded-circle shadow" alt="User Image">
                                                                 <p id="">
                                                                   
-                                                                    <b>`+item.cargo_user+`
-                                                                    <br><small>`+item.agencia_reg_user+`</small>
-                                                                    <br><small>`+item.username_user+`</small>
+                                                                    <b>`+ item.cargo_user + `
+                                                                    <br><small>`+ item.agencia_reg_user + `</small>
+                                                                    <br><small>`+ item.username_user + `</small>
                                                                 </p>
                                                             </li> <!--end::User Image--> 
                                                             
@@ -258,12 +260,12 @@ $.ajax({
                 
                                                         </ul>
                                                 `;
-                                                
-                                               
 
 
-                                           // opciones administrativas
-                                                menu=  `
+
+
+                            // opciones administrativas
+                            menu = `
                                                 
                                                 
                                           <li class="nav-item"> <a href="#" class="nav-link"> <i class="nav-icon fas fa-user-cog"></i>
@@ -335,23 +337,23 @@ $.ajax({
                                                 
                                                 `;
 
-                          
- //DEVELOP
-        }else if(item.FK_t_user == 6){
+
+                            //DEVELOP
+                        } else if (item.FK_t_user == 6) {
 
 
 
 
 
-                                                var codigo =  ` 
-                                                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"> <img src="../IMAGE/us.png" class="user-image rounded-circle shadow" alt="User Image"> <span class="d-none d-md-inline"> `+item.nom_user+ ` `+item.ap_user+`</span> </a>
+                            var codigo = ` 
+                                                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"> <img src="../IMAGE/us.png" class="user-image rounded-circle shadow" alt="User Image"> <span class="d-none d-md-inline"> `+ item.nom_user + ` ` + item.ap_user + `</span> </a>
                                                         <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end"> <!--begin::User Image-->
                                                             <li class="user-header text-bg-dark" > <img src="../IMAGE/us.png" class="rounded-circle shadow" alt="User Image">
                                                                 <p id="">
                                                                   
-                                                                    <b>`+item.cargo_user+`
-                                                                    <br><small>`+item.agencia_reg_user+`</small>
-                                                                    <br><small>`+item.username_user+`</small>
+                                                                    <b>`+ item.cargo_user + `
+                                                                    <br><small>`+ item.agencia_reg_user + `</small>
+                                                                    <br><small>`+ item.username_user + `</small>
                                                                 </p>
                                                             </li> <!--end::User Image--> 
                                                             
@@ -364,12 +366,12 @@ $.ajax({
                 
                                                         </ul>
                                                 `;
-                                                
-                                               
 
 
-                                           // opciones administrativas
-                                                menu=  `
+
+
+                            // opciones administrativas
+                            menu = `
                                                 
                                                 
                                           <li class="nav-item"> <a href="#" class="nav-link"> <i class="nav-icon fas fa-user-cog"></i>
@@ -441,7 +443,6 @@ $.ajax({
                                                 
                                                 `;
 
-                          
 
 
 
@@ -449,49 +450,50 @@ $.ajax({
 
 
 
+
+                        }
+
+
+                        //datos de inicio  de sesion
+
+                        $('#datos_user').append(codigo);
+                        $('#op_menu').append(menu);
+
+
+                        //// menu de opciones    
+
+
+
+
+
+
+                    }
+                })
+            }
+            else {
+
+                Swal.fire({
+                    icon: 'info',
+                    title: json.mensaje,
+                    text: 'Sistema en fase de pruebas'
+                    , footer: '<a href>Ver manual</a>'
+
+                })
+            }
         }
-
- 
-             //datos de inicio  de sesion
-
-               $('#datos_user').append(codigo);
-               $('#op_menu').append(menu);  
-               
-                
-                //// menu de opciones    
-           
- 
- 
- 
-       
- 
-        }
-      })
-    }
-    else{
- 
-         Swal.fire({
-              icon: 'info',
-              title: json.mensaje,
-              text:  'Sistema en fase de pruebas'
-              ,footer: '<a href>Ver manual</a>'
- 
-              })
-        }
-  }
- })
-
-
-          
-        
-        
-        
-        
-        }
+    })
 
 
 
-  
+
+
+
+
+}
+
+
+
+
 
 
 
@@ -504,44 +506,44 @@ $.ajax({
 
 
 
-$(document).on('click','#btn_pma',function(event){
+$(document).on('click', '#btn_pma', function (event) {
 
 
-    location.href="../CONTROLLERS/PLANES_AMBIENTALES.php";
-
-});
-
-
-
-$(document).on('click','#btn_pln',function(event){
-
-
-    location.href="../CONTROLLERS/PLANES.php";
+    location.href = "../CONTROLLERS/PLANES_AMBIENTALES.php";
 
 });
 
 
 
-$(document).on('click','#btn_docs',function(event){
+$(document).on('click', '#btn_pln', function (event) {
 
 
-    location.href="../CONTROLLERS/PMA-DOCS.php";
-
-});
-
-
-$(document).on('click','#btn_usuarios',function(event){
-
-
-    location.href="../CONTROLLERS/PMA-USERS.php";
+    location.href = "../CONTROLLERS/PLANES.php";
 
 });
 
 
-$(document).on('click','#btn_subplanes',function(event){
+
+$(document).on('click', '#btn_docs', function (event) {
 
 
-    location.href="../CONTROLLERS/PMA-SUBPLANES.php";
+    location.href = "../CONTROLLERS/PMA-DOCS.php";
+
+});
+
+
+$(document).on('click', '#btn_usuarios', function (event) {
+
+
+    location.href = "../CONTROLLERS/PMA-USERS.php";
+
+});
+
+
+$(document).on('click', '#btn_subplanes', function (event) {
+
+
+    location.href = "../CONTROLLERS/PMA-SUBPLANES.php";
 
 });
 
@@ -552,20 +554,20 @@ $(document).on('click','#btn_subplanes',function(event){
 
 
 
-$(document).on('click','#btn_aspectos',function(event){
+$(document).on('click', '#btn_aspectos', function (event) {
 
 
-    location.href="../CONTROLLERS/PMA-ASPECTO.php";
+    location.href = "../CONTROLLERS/PMA-ASPECTO.php";
 
 });
 
 // medidas
 
 
-$(document).on('click','#btn_medidas',function(event){
+$(document).on('click', '#btn_medidas', function (event) {
 
 
-    location.href="../CONTROLLERS/PMA-MEDIDAS.php";
+    location.href = "../CONTROLLERS/PMA-MEDIDAS.php";
 
 });
 
@@ -575,10 +577,10 @@ $(document).on('click','#btn_medidas',function(event){
 
 
 
-$(document).on('click','#btn_dashboard',function(event){
+$(document).on('click', '#btn_dashboard', function (event) {
 
 
-    location.href="../CONTROLLERS/DASHBOARD_PMA.php";
+    location.href = "../CONTROLLERS/DASHBOARD_PMA.php";
 
 });
 
@@ -586,122 +588,132 @@ $(document).on('click','#btn_dashboard',function(event){
 
 /// ACCIONES MODULO DISPOSICIONAMIENTO RESIDUOS PELIGROSOS /  NO PELIGROSOS
 
-$(document).on('click','#home_page',function(event){
+$(document).on('click', '#home_page', function (event) {
 
 
-    location.href="../CONTROLLERS/HOME.php";
+    location.href = "../CONTROLLERS/HOME.php";
 
 });
 
 
 // residuos peligrosos
 
-$(document).on('click','#residuos_peligrosos',function(event){
+$(document).on('click', '#residuos_peligrosos', function (event) {
 
 
-    location.href="../CONTROLLERS/RESIDUOS-PELIGROSOS.php";
+    location.href = "../CONTROLLERS/RESIDUOS-PELIGROSOS.php";
 
 });
 
 // RESIDUOS NO PELIGROSOS
 
-$(document).on('click','#residuos_no_peligrosos',function(event){
+$(document).on('click', '#residuos_no_peligrosos', function (event) {
 
 
-    location.href="../CONTROLLERS/RESIDUOS-NO-PELIGROSOS.php";
+    location.href = "../CONTROLLERS/RESIDUOS-NO-PELIGROSOS.php";
 
 });//CERRAR 
 
 
-$(document).on('click','#btn_close',function(event){
+$(document).on('click', '#btn_close', function (event) {
 
 
-    location.href="../CONTROLLERS/CLOSE.php";
+    location.href = "../CONTROLLERS/CLOSE.php";
 
 });
 
 // RESIDUOS NO PELIGROSOS - GESTION 
 
-$(document).on('click','#resnopel',function(event){
+$(document).on('click', '#resnopel', function (event) {
 
 
-    location.href="../CONTROLLERS/GESTION_DESECHOS.php";
+    location.href = "../CONTROLLERS/GESTION_DESECHOS.php";
 
 });
 //
 // CLASIFICACION DE RESIDUOS - GESTION
-$(document).on('click','#clas_des_btn',function(event){
+$(document).on('click', '#clas_des_btn', function (event) {
 
-    location.href="../CONTROLLERS/CLASIFICACION-RESIDUOS.php";
+    location.href = "../CONTROLLERS/CLASIFICACION-RESIDUOS.php";
 
 });
 
 // CONSUMO DE AGUA  - SEDES
-$(document).on('click','#c_agua_btn',function(event){
+$(document).on('click', '#c_agua_btn', function (event) {
 
-    location.href="../CONTROLLERS/CONSUMO-AGUA-SEDES.php";
+    location.href = "../CONTROLLERS/CONSUMO-AGUA-SEDES.php";
 
 });
 
 
 // CONSUMO DE COMBUSTIBLE  - SEDES
-$(document).on('click','#c_combustible_btn',function(event){
+$(document).on('click', '#c_combustible_btn', function (event) {
 
-    location.href="../CONTROLLERS/CONSUMO-COMBUSTIBLE.php";
+    location.href = "../CONTROLLERS/CONSUMO-COMBUSTIBLE.php";
 
 });
 
 // CONSUMO DE AGUA - POSOS
-$(document).on('click','#c_agua_pozo_btn',function(event){
+$(document).on('click', '#c_agua_pozo_btn', function (event) {
 
-    location.href="../CONTROLLERS/CONSUMO-AGUA-POZOS.php";
+    location.href = "../CONTROLLERS/CONSUMO-AGUA-POZOS.php";
 
 });
 
 /// PROYECTOS - GESTION AMBIENTAL
-$(document).on('click','#proyectos',function(event){
-    location.href="../CONTROLLERS/PROYECTOS.php";
+$(document).on('click', '#proyectos', function (event) {
+    location.href = "../CONTROLLERS/PROYECTOS.php";
 });
 
 
 /// PROYECTOS - GESTION MAQUINAS
-$(document).on('click','#maquinas',function(event){
-    location.href="../CONTROLLERS/MAQUINAS.php";
+$(document).on('click', '#maquinas', function (event) {
+    location.href = "../CONTROLLERS/MAQUINAS.php";
 });
 
 // CONSUMO ENERGIA SEDES // CONSUMO-ENERGIA
-$(document).on('click','#c_en_sedes_btn',function(event){
-    location.href="../CONTROLLERS/CONSUMO-ENERGIA.php";
+$(document).on('click', '#c_en_sedes_btn', function (event) {
+    location.href = "../CONTROLLERS/CONSUMO-ENERGIA.php";
 });
 
 // CONSUMO ENERGIA SEDES // CONSUMO-ENERGIA
-$(document).on('click','#btn_c_ad',function(event){
-    location.href="../CONTROLLERS/CONSUMO-ADITIVOS.php";
+$(document).on('click', '#btn_c_ad', function (event) {
+    location.href = "../CONTROLLERS/CONSUMO-ADITIVOS.php";
 });
+
+// CONSOLIDADO GENERAL HSE
+$(document).on(
+    'click',
+    '#btn_consolidado_hse',
+    function () {
+        location.href =
+            '../CONTROLLERS/CONSOLIDADO-HSE.php';
+    }
+);
 
 // CONSUMO ENERGIA SEDES // CONSUMO-ENERGIA
-$(document).on('click','#gestores_r',function(event){
-   
-    location.href="../CONTROLLERS/GESTORES.php";
+$(document).on('click', '#gestores_r', function (event) {
+
+    location.href = "../CONTROLLERS/GESTORES.php";
 });
 
 
-$(document).on('click','#ubicaciones',function(event){
-   
-    location.href="../CONTROLLERS/UBICACIONES.php";
+$(document).on('click', '#ubicaciones', function (event) {
+
+    location.href = "../CONTROLLERS/UBICACIONES.php";
 });
 
 
-$(document).on('click','#btn_home',function(event){
-   
-    location.href="../CONTROLLERS/HOME.php";
+$(document).on('click', '#btn_home', function (event) {
+
+    location.href = "../CONTROLLERS/HOME.php";
 });
 
 /// RECURSOS DE SERVISE 
 
-$(document).on('click','#aditivos',function(event){
-   
-    location.href="../CONTROLLERS/ADITIVOS.php";
+$(document).on('click', '#aditivos', function (event) {
+
+    location.href = "../CONTROLLERS/ADITIVOS.php";
 });
 
 

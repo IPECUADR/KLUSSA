@@ -45,7 +45,26 @@ function c_aut_des_p(url, params) {
     success: function (response) {
       console.log(response);
       $('#content_table').empty();
-      llenar_tabla = Object.values(JSON.parse(response)).filter(item => typeof item === 'object');
+      llenar_tabla = Object.values(JSON.parse(response)).filter(
+        item => item !== null && typeof item === 'object'
+      );
+
+      const registrosSinCretib = llenar_tabla.filter(
+        item => !Object.prototype.hasOwnProperty.call(
+          item,
+          'CRTIB'
+        )
+      );
+
+      console.log(
+        'Total de registros recibidos:',
+        llenar_tabla.length
+      );
+
+      console.log(
+        'Registros sin la clave CRTIB:',
+        registrosSinCretib
+      );
       var json = JSON.parse(response);
 
 

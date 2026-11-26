@@ -47,6 +47,29 @@
 }
 
 
+/* Hoja de Vida del Brigadista */
+#modal_formulario_brigadista .modal-dialog {
+    height: calc(100vh - 4rem);
+}
+
+#modal_formulario_brigadista .modal-content {
+    height: 100%;
+    overflow: hidden;
+}
+
+#modal_formulario_brigadista #form_hoja_vida_brigadista {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#modal_formulario_brigadista .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
 
 
 

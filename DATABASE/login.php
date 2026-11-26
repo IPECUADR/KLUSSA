@@ -36,24 +36,24 @@ if ($usuario) {
 
     $rol = $usuario['FK_t_user'];
 
-    $roles_permitidos = [1, 2, 5, 6, 7];
+    $roles_permitidos = [1, 2, 3, 4, 5, 6, 7];
 
     if (in_array($rol, $roles_permitidos)) {
 
         $_SESSION['user'] = [
-             'username' => $username,
-             'rol' => $rol,
-             'nombre' => $usuario['nom_user'],
-             'apellido' => $usuario['ap_user']
+            'username' => $username,
+            'rol' => $rol,
+            'nombre' => $usuario['nom_user'],
+            'apellido' => $usuario['ap_user'],
+            'identificacion' => $usuario['ci_user'],
         ];
 
         echo json_encode([
             'err' => false,
-			'icon' => 'success',
+            'icon' => 'success',
             'mensaje' => 'Usuario válido',
             'rol' => $rol
         ]);
-
     } else {
         echo json_encode([
             'err' => true,
@@ -61,7 +61,6 @@ if ($usuario) {
             'mensaje' => 'Aún no tienes rol asignado'
         ]);
     }
-
 } else {
     echo json_encode([
         'err' => true,
@@ -72,4 +71,3 @@ if ($usuario) {
 
 $stmt->close();
 $con->close();
-?>

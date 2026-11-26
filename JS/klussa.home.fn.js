@@ -356,7 +356,25 @@ function cargar_menu(user_log){
 
                     `;
 
-      salud = `    <div class="col-lg-12 col-md-12 col-sm-12 mt-4 op" id="sec_salud">
+                    respuesta_emergencias = `
+
+    <div class="col-lg-12 col-md-12 col-sm-12 mt-4 op" id="sec_respuesta_emergencias">
+        <H3 class="py-3">GESTI&Oacute;N DE RESPUESTA ANTE EMERGENCIAS</H3>
+
+        <div class="card shadow-lg roundle">
+            <img src="../IMAGE/corazon.png" class="card-img-top p-4" alt="Respuesta ante emergencias">
+
+            <div class="card-body text-center d-grid gap-2">
+                <button class="btn btn-lg btn-warning" id="btn_respuesta_emergencias" type="button">
+                    <i class="fas fa-shield-alt"></i> Ver M&oacute;dulos
+                </button>
+            </div>
+        </div>
+    </div>
+
+`;
+
+                    salud = `    <div class="col-lg-12 col-md-12 col-sm-12 mt-4 op" id="sec_salud">
                                         <H3 class="py-3"> SALUD </H3>
                                         
                                         <div class="card    shadow-lg roundle"  >
@@ -399,6 +417,14 @@ function cargar_menu(user_log){
 
 
                     
+                                        if (
+                                          item.FK_t_user >= 1 &&
+                                          item.FK_t_user <= 7
+                                        ) {
+                                          $("#emergencias_klussa").append(
+                                            respuesta_emergencias,
+                                          );
+                                        }
                                         // dev 
                                         if(item.FK_t_user == 1){
 
@@ -487,6 +513,18 @@ function cargar_menu(user_log){
 
 
   
+// Gestion de Respuesta ante Emergencias
+$(document).on(
+    'click',
+    '#sec_respuesta_emergencias, #btn_respuesta_emergencias',
+    function(event){
+
+        event.preventDefault();
+
+        location.href="../CONTROLLERS/GESTION-RESPUESTA-EMERGENCIAS.php";
+
+    }
+);
 
 
 /////ACCIONES MODULO HOME

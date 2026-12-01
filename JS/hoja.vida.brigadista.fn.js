@@ -438,6 +438,8 @@ function mostrarTablaBrigadistas(registros) {
 
     let botonHistorial = "";
 
+    let botonPdf = "";
+
     if (Number(registro.id || 0) > 0) {
       botonHistorial = `
     <button
@@ -449,6 +451,32 @@ function mostrarTablaBrigadistas(registros) {
       title="Ver historiales"
     >
       <i class="fas fa-clock-rotate-left"></i>
+    </button>
+  `;
+    }
+
+    if (Number(registro.id || 0) > 0) {
+      botonPdf = `
+    <button
+      type="button"
+      class="btn btn-sm rounded-circle
+             btn_pdf_brigadista"
+      data-id="${Number(registro.id)}"
+      title="Previsualizar PDF"
+      style="
+        width: 32px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 32px;
+        color: #e87924;
+        border-color: #e87924;
+        background-color: transparent;
+      "
+
+    >
+      <i class="fas fa-file-pdf"></i>
     </button>
   `;
     }
@@ -536,11 +564,9 @@ function mostrarTablaBrigadistas(registros) {
                         ${fecha}
                     </td>
 
-                    <td class="px-3 text-center">
+                    <td class="px-3 text-center" style="min-width: 235px;">
                       <div
-                        class="d-flex flex-wrap
-                        justify-content-center
-                        align-items-center gap-2"
+                        class="d-flex flex-nowrap justify-content-center align-items-center gap-2"
                       >
                         <button
                             type="button"
@@ -555,6 +581,7 @@ function mostrarTablaBrigadistas(registros) {
 
                         ${botonEstadoOperativo}
                         ${botonHistorial}
+                        ${botonPdf}
                       </div>
                     </td>
                 </tr>
@@ -2524,6 +2551,65 @@ function anularExpedienteReal(idBrigadista, motivo) {
   });
 }
 
+function abrirPdfBrigadista(idBrigadista) {
+  if (!Number.isInteger(idBrigadista) || idBrigadista <= 0) {
+    Swal.fire({
+      icon: "error",
+      title: "Expediente no válido",
+      text: "No fue posible identificar el expediente.",
+    });
+
+    return;
+  }
+
+  const modalElemento = document.getElementById("modal_pdf_brigadista");
+
+  const visorPdf = document.getElementById("visor_pdf_brigadista");
+
+  const mensajeCarga = document.getElementById("mensaje_carga_pdf_brigadista");
+
+  const botonDescarga = document.getElementById("btn_descargar_pdf_brigadista");
+
+  if (!modalElemento || !visorPdf || !mensajeCarga || !botonDescarga) {
+    Swal.fire({
+      icon: "error",
+      title: "Visor no disponible",
+      text: "No fue posible abrir la vista previa del PDF.",
+    });
+
+    return;
+  }
+
+  const urlBase =
+    "../PDF/brigadistas_hoja_vida.php?id=" + encodeURIComponent(idBrigadista);
+
+  const urlVista = urlBase + "&modo=ver&ts=" + Date.now();
+
+  const urlDescarga = urlBase + "&modo=descargar";
+
+  $("#subtitulo_modal_pdf_brigadista").text(
+    "Vista previa del expediente " + idBrigadista,
+  );
+
+  mensajeCarga.classList.remove("d-none");
+
+  mensajeCarga.innerHTML =
+    '<i class="fas fa-spinner fa-spin me-1"></i>' +
+    "Preparando la vista previa del documento...";
+
+  botonDescarga.setAttribute("href", urlDescarga);
+
+  visorPdf.onload = function () {
+    mensajeCarga.classList.add("d-none");
+  };
+
+  visorPdf.src = urlVista;
+
+  const modalPdf = bootstrap.Modal.getOrCreateInstance(modalElemento);
+
+  modalPdf.show();
+}
+
 $(document).on("input", "#form_em_telefono", function () {
   const valorLimpio = String($(this).val() || "")
     .replace(/[^0-9]/g, "")
@@ -3871,6 +3957,39 @@ $(document).on("click", ".btn_historial_brigadista", function (event) {
   const idBrigadista = Number($(this).data("id") || 0);
 
   abrirHistorialBrigadista(idBrigadista);
+});
+
+$(document).on("click", ".btn_pdf_brigadista", function (event) {
+  event.preventDefault();
+
+  const idBrigadista = Number($(this).data("id") || 0);
+
+  abrirPdfBrigadista(idBrigadista);
+});
+
+$("#modal_pdf_brigadista").on("hidden.bs.modal", function () {
+  const visorPdf = document.getElementById("visor_pdf_brigadista");
+
+  const botonDescarga = document.getElementById("btn_descargar_pdf_brigadista");
+
+  const mensajeCarga = document.getElementById("mensaje_carga_pdf_brigadista");
+
+  if (visorPdf) {
+    visorPdf.onload = null;
+    visorPdf.src = "about:blank";
+  }
+
+  if (botonDescarga) {
+    botonDescarga.setAttribute("href", "#");
+  }
+
+  if (mensajeCarga) {
+    mensajeCarga.classList.remove("d-none");
+
+    mensajeCarga.innerHTML =
+      '<i class="fas fa-spinner fa-spin me-1"></i>' +
+      "Preparando la vista previa del documento...";
+  }
 });
 
 $(document).on("click", ".btn_ver_version_desde_modal", function (event) {

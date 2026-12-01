@@ -1238,3 +1238,86 @@
         </div>
     </div>
 </div>
+
+<!-- Modal: previsualización del PDF del brigadista -->
+<div
+    class="modal fade"
+    id="modal_pdf_brigadista"
+    tabindex="-1"
+    aria-labelledby="titulo_modal_pdf_brigadista"
+    aria-hidden="true">
+    <div
+        class="modal-dialog modal-xl
+               modal-dialog-centered">
+        <div
+            class="modal-content border-0 shadow rounded-4"
+            style="height: calc(100vh - 3rem);">
+
+            <div class="modal-header border-0 px-4 pt-3 pb-2">
+                <div>
+                    <h5
+                        class="modal-title fw-bold"
+                        id="titulo_modal_pdf_brigadista">
+                        Hoja de Vida del Brigadista
+                    </h5>
+
+                    <small
+                        class="text-muted"
+                        id="subtitulo_modal_pdf_brigadista">
+                        Vista previa del documento
+                    </small>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Cerrar">
+                </button>
+            </div>
+
+            <div
+                class="modal-body px-3 py-2
+                       d-flex flex-column"
+                style="min-height: 0;">
+
+                <div
+                    class="alert alert-light border
+                           py-2 px-3 mb-2"
+                    id="mensaje_carga_pdf_brigadista">
+                    <i class="fas fa-spinner fa-spin me-1"></i>
+                    Preparando la vista previa del documento...
+                </div>
+
+                <iframe
+                    id="visor_pdf_brigadista"
+                    title="Vista previa de la Hoja de Vida del Brigadista"
+                    class="w-100 flex-grow-1 border rounded-3"
+                    style="min-height: 0; background-color: #f3f4f6;"
+                    src="about:blank">
+                </iframe>
+            </div>
+
+            <div class="modal-footer border-0 px-4 py-3">
+                <button
+                    type="button"
+                    class="btn btn-light border rounded-pill px-4"
+                    data-bs-dismiss="modal">
+                    Cerrar
+                </button>
+
+                <a
+                    href="#"
+                    class="btn rounded-pill px-4 text-white"
+                    id="btn_descargar_pdf_brigadista"
+                    target="_blank"
+                    rel="noopener"
+                    style="background-color: #e87924;">
+                    <i class="fas fa-file-arrow-down me-1"></i>
+                    Descargar PDF
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>

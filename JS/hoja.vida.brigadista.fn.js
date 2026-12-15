@@ -97,6 +97,14 @@ function cargarEstadosExpediente(estados) {
   selector.append('<option value="">' + "ESTADO DEL EXPEDIENTE" + "</option>");
 
   $.each(estados, function (indice, estado) {
+    const nombreEstado = String(estado.nombre || "")
+      .trim()
+      .toUpperCase();
+
+    if (!["BORRADOR", "EN REVISION", "CERRADO"].includes(nombreEstado)) {
+      return;
+    }
+
     selector.append(
       $("<option>", {
         value: estado.id,
@@ -180,6 +188,26 @@ function cargarRolesBrigada(roles) {
 
   $.each(window.catalogoRolesBrigada, function (indice, rol) {
     selector.append(
+      $("<option>", {
+        value: rol.id,
+        text: rol.nombre,
+      }),
+    );
+  });
+
+  const selectorFiltro = $("#fil_brigadista_rol");
+
+  selectorFiltro.empty();
+
+  selectorFiltro.append(
+    $("<option>", {
+      value: "",
+      text: "TODOS LOS ROLES",
+    }),
+  );
+
+  $.each(window.catalogoRolesBrigada, function (indice, rol) {
+    selectorFiltro.append(
       $("<option>", {
         value: rol.id,
         text: rol.nombre,
@@ -316,10 +344,20 @@ function mostrarErrorCatalogos(mensaje) {
 }
 
 function cargarBrigadistas() {
+  const filtros = {
+    busqueda: String($("#fil_brigadista_busqueda").val() || "").trim(),
+    area: String($("#fil_brigadista_area").val() || ""),
+    rol: String($("#fil_brigadista_rol").val() || ""),
+    expediente: String($("#fil_brigadista_expediente").val() || ""),
+    participacion: String($("#fil_brigadista_participacion").val() || ""),
+    operativo: String($("#fil_brigadista_operativo").val() || ""),
+  };
+
   $.ajax({
     url: "../DATABASE/brigadistas_listar.php",
     type: "GET",
     dataType: "json",
+    data: filtros,
 
     success: function (respuesta) {
       if (respuesta.err) {
@@ -411,7 +449,7 @@ function mostrarTablaBrigadistas(registros) {
 
     const rol = escaparHtml(registro.nombre_rol);
 
-    const version = Number(registro.numero_version || 1);
+    const version = Number(registro.numero_version ?? 0);
 
     const estadoExpediente = escaparHtml(registro.estado_expediente);
 
@@ -842,7 +880,7 @@ function mostrarExpedienteActual(expediente) {
 
   const idExpediente = Number(expediente.id || 0);
 
-  const numeroVersion = Number(expediente.numero_version || 1);
+  const numeroVersion = Number(expediente.numero_version ?? 0);
 
   const estado = escaparHtml(expediente.estado || "");
 
@@ -896,7 +934,7 @@ function limpiarFormularioBrigadista() {
   $("#form_modo").val("CREAR");
   $("#form_expediente_editable").val("1");
   $("#form_id_brigadista").val("");
-  $("#form_numero_version").val("1");
+  $("#form_numero_version").val("0");
 
   $("#titulo_modal_formulario_brigadista").text("Hoja de Vida del Brigadista");
 
@@ -916,7 +954,7 @@ function limpiarFormularioBrigadista() {
 
   $("#form_cargo_actual").prop("readonly", true);
 
-  $("#form_telefono_contacto").prop("readonly", true);
+  $("#form_telefono_contacto").prop("readonly", false);
 
   $("#form_firma_nombre_trabajador").prop("readonly", true);
 
@@ -1147,7 +1185,7 @@ function obtenerDatosFormularioBrigadista() {
 
     id_brigadista: Number($("#form_id_brigadista").val() || 0),
 
-    numero_version: Number($("#form_numero_version").val() || 1),
+    numero_version: Number($("#form_numero_version").val() ?? 0),
 
     referencia_persona: String(
       $("#form_referencia_persona").val() || "",
@@ -1164,6 +1202,8 @@ function obtenerDatosFormularioBrigadista() {
     antiguedad_empresa: String(
       $("#form_antiguedad_empresa").val() || "",
     ).trim(),
+
+    telefono_contacto: String($("#form_telefono_contacto").val() || "").trim(),
 
     contacto_emergencia: {
       nombre: String($("#form_em_nombre_contacto").val() || "").trim(),
@@ -1683,7 +1723,7 @@ function cargarDatosExpedienteEnFormulario(datos) {
 
   $("#form_id_brigadista").val(expediente.id_brigadista || "");
 
-  $("#form_numero_version").val(expediente.numero_version || 1);
+  $("#form_numero_version").val(expediente.numero_version ?? 0);
 
   $("#form_referencia_persona").val(expediente.referencia_persona || "");
 
@@ -1798,7 +1838,7 @@ function cargarDatosExpedienteEnFormulario(datos) {
   $("#titulo_modal_formulario_brigadista").text(
     accionTitulo +
       " Hoja de Vida del Brigadista - V" +
-      String(expediente.numero_version || 1),
+      String(expediente.numero_version ?? 0),
   );
 
   actualizarBotonDecisionHse();
@@ -2040,7 +2080,7 @@ function aplicarModoExpediente(editable) {
 
   $("#form_cargo_actual").prop("readonly", true);
 
-  $("#form_telefono_contacto").prop("readonly", true);
+  $("#form_telefono_contacto").prop("readonly", !editable);
 
   $("#form_firma_nombre_trabajador").prop("readonly", true);
 
@@ -2240,7 +2280,7 @@ function abrirHistorialBrigadista(idBrigadista) {
       $("#subtitulo_modal_historial_brigadista").text(
         String(expediente.nombres_completos || "Expediente") +
           " | Versión actual V" +
-          String(expediente.numero_version || ""),
+          String(expediente.numero_version ?? 0),
       );
 
       $("#total_historial_versiones_modal").text(versiones.length);
@@ -2610,6 +2650,14 @@ function abrirPdfBrigadista(idBrigadista) {
   modalPdf.show();
 }
 
+$(document).on("input", "#form_telefono_contacto", function () {
+  const valorLimpio = String($(this).val() || "")
+    .replace(/[^0-9]/g, "")
+    .slice(0, 15);
+
+  $(this).val(valorLimpio);
+});
+
 $(document).on("input", "#form_em_telefono", function () {
   const valorLimpio = String($(this).val() || "")
     .replace(/[^0-9]/g, "")
@@ -2623,6 +2671,21 @@ $(document).on(
   "#btn_siguiente_formulario_brigadista",
   function (event) {
     event.preventDefault();
+
+    const telefonoContacto = String(
+      $("#form_telefono_contacto").val() || "",
+    ).trim();
+
+    if (!/^[0-9]{7,15}$/.test(telefonoContacto)) {
+      mostrarMensajeValidacionFormulario(
+        "Ingrese un teléfono de contacto válido de 7 a 15 dígitos.",
+        "danger",
+      );
+
+      $("#form_telefono_contacto").trigger("focus");
+
+      return;
+    }
 
     const formulario = document.getElementById("form_hoja_vida_brigadista");
 
@@ -2943,7 +3006,9 @@ $(document).on("click", "#btn_continuar_nuevo_brigadista", function (event) {
 
   $("#form_cargo_actual").val(cargo);
 
-  $("#form_telefono_contacto").val(telefono);
+  const telefonoRolesValido = /^[0-9]{7,15}$/.test(telefono);
+
+  $("#form_telefono_contacto").val(telefonoRolesValido ? telefono : "");
 
   $("#form_tiene_firma").val(tieneFirma ? "1" : "0");
 
@@ -2996,6 +3061,19 @@ $(document).on("click", "#btn_nuevo_brigadista", function (event) {
 
 $(document).on("click", "#btn_filtrar_brigadistas", function (event) {
   event.preventDefault();
+
+  cargarBrigadistas();
+});
+
+$(document).on("click", "#btn_limpiar_filtros_brigadistas", function (event) {
+  event.preventDefault();
+
+  $("#fil_brigadista_busqueda").val("");
+  $("#fil_brigadista_area").val("");
+  $("#fil_brigadista_rol").val("");
+  $("#fil_brigadista_expediente").val("");
+  $("#fil_brigadista_participacion").val("");
+  $("#fil_brigadista_operativo").val("");
 
   cargarBrigadistas();
 });

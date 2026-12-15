@@ -220,7 +220,7 @@ function resolverRutaHistoricaFirma(
 
     if (
         !preg_match(
-            '/^version_[1-9][0-9]*$/',
+            '/^version_(0|[1-9][0-9]*)$/',
             $partesRuta[1]
         )
     ) {
@@ -593,7 +593,7 @@ class PdfHojaVidaBrigadista extends FPDF
         $this->Cell(
             40,
             5,
-            textoPdf('Rev-2 · ene-2024'),
+            textoPdf('Rev-3 · dic-2026'),
             0,
             1,
             'R'
@@ -616,64 +616,10 @@ class PdfHojaVidaBrigadista extends FPDF
             30
         );
 
-        $this->SetXY(
-            12,
-            33
-        );
-
-        $this->SetFont(
-            'Arial',
-            '',
-            7
-        );
-
-        $this->SetTextColor(
-            $this->grisTexto[0],
-            $this->grisTexto[1],
-            $this->grisTexto[2]
-        );
-
-        $this->Cell(
-            93,
-            4,
-            textoPdf(
-                $this->textoExpediente
-            ),
-            0,
-            0
-        );
-
-        $this->Cell(
-            93,
-            4,
-            textoPdf(
-                $this->textoEstado
-            ),
-            0,
-            1,
-            'R'
-        );
-
-        $this->SetDrawColor(
-            $this->grisLinea[0],
-            $this->grisLinea[1],
-            $this->grisLinea[2]
-        );
-
-        $this->SetLineWidth(
-            0.2
-        );
-
-        $this->Line(
-            12,
-            39,
-            198,
-            39
-        );
 
         $this->SetXY(
             12,
-            43
+            35
         );
 
         $this->SetFont(

@@ -55,7 +55,7 @@
                     <input
                         type="hidden"
                         id="form_numero_version"
-                        value="1">
+                        value="0">
 
                     <input
                         type="hidden"
@@ -213,14 +213,23 @@
                                         for="form_telefono_contacto"
                                         class="form-label fw-semibold">
                                         7. Teléfono de contacto
+                                        <span class="text-danger">*</span>
                                     </label>
 
                                     <input
                                         type="text"
-                                        class="form-control bg-light"
+                                        class="form-control"
                                         name="telefono_contacto"
                                         id="form_telefono_contacto"
-                                        readonly>
+                                        maxlength="15"
+                                        inputmode="numeric"
+                                        autocomplete="tel"
+                                        placeholder="Ingrese de 7 a 15 dígitos"
+                                        required>
+
+                                    <div class="form-text">
+                                        Puede corregir el teléfono sugerido desde Roles.
+                                    </div>
 
                                 </div>
 

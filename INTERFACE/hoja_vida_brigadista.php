@@ -7,14 +7,12 @@
             <!-- Encabezado -->
             <div
                 class="card border-0 shadow-sm rounded-4 mb-4"
-                id="bnn_int"
-            >
+                id="bnn_int">
                 <div class="card-body text-white py-4 px-4">
 
                     <div
                         class="d-flex justify-content-between
-                               align-items-center flex-wrap gap-3"
-                    >
+                               align-items-center flex-wrap gap-3">
                         <div>
                             <h4 class="fw-semibold mb-1">
                                 HOJA DE VIDA DEL BRIGADISTA
@@ -28,8 +26,7 @@
 
                         <span
                             class="badge bg-light text-dark
-                                   rounded-pill px-3 py-2"
-                        >
+                                   rounded-pill px-3 py-2">
                             EC-HSE-F-59
                         </span>
                     </div>
@@ -39,8 +36,7 @@
 
             <!-- Filtros -->
             <div
-                class="card border-0 shadow-sm rounded-4 p-3 mb-4"
-            >
+                class="card border-0 shadow-sm rounded-4 p-3 mb-4">
                 <div class="row g-2 align-items-center">
 
                     <div class="col-12 col-md-6 col-xl-3">
@@ -49,11 +45,9 @@
 
                             <span
                                 class="input-group-text bg-white
-                                       border-end-0 rounded-start-pill"
-                            >
+                                       border-end-0 rounded-start-pill">
                                 <i
-                                    class="fas fa-search text-primary"
-                                ></i>
+                                    class="fas fa-search text-primary"></i>
                             </span>
 
                             <input
@@ -62,20 +56,18 @@
                                        rounded-end-pill"
                                 id="fil_brigadista_busqueda"
                                 placeholder="Cédula o nombre"
-                                autocomplete="off"
-                            >
+                                autocomplete="off">
 
                         </div>
 
                     </div>
 
-                    <div class="col-12 col-md-6 col-xl-2">
+                    <div class="col-12 col-md-6 col-xl-3">
 
                         <select
                             class="form-select form-select-sm
                                    rounded-pill"
-                            id="fil_brigadista_area"
-                        >
+                            id="fil_brigadista_area">
                             <option value="">
                                 TODAS LAS ÁREAS
                             </option>
@@ -83,13 +75,23 @@
 
                     </div>
 
-                    <div class="col-12 col-md-6 col-xl-2">
+                    <div class="col-12 col-md-6 col-xl-3">
+                        <select
+                            class="form-select form-select-sm rounded-pill"
+                            id="fil_brigadista_rol"
+                            aria-label="Filtrar por rol">
+                            <option value="">
+                                TODOS LOS ROLES
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-3">
 
                         <select
                             class="form-select form-select-sm
                                    rounded-pill"
-                            id="fil_brigadista_expediente"
-                        >
+                            id="fil_brigadista_expediente">
                             <option value="">
                                 ESTADO DEL EXPEDIENTE
                             </option>
@@ -97,13 +99,12 @@
 
                     </div>
 
-                    <div class="col-12 col-md-6 col-xl-2">
+                    <div class="col-12 col-md-6 col-xl-3">
 
                         <select
                             class="form-select form-select-sm
                                    rounded-pill"
-                            id="fil_brigadista_participacion"
-                        >
+                            id="fil_brigadista_participacion">
                             <option value="">
                                 ESTADO DE PARTICIPACIÓN
                             </option>
@@ -111,13 +112,32 @@
 
                     </div>
 
-                    <div class="col-12 col-md-6 col-xl-1 d-grid">
+                    <div class="col-12 col-md-6 col-xl-3">
+                        <select
+                            class="form-select form-select-sm rounded-pill"
+                            id="fil_brigadista_operativo"
+                            aria-label="Filtrar por estado operativo">
+                            <option value="">
+                                TODOS LOS ESTADOS OPERATIVOS
+                            </option>
+                            <option value="ACTIVO">
+                                ACTIVO
+                            </option>
+                            <option value="PASIVO">
+                                PASIVO
+                            </option>
+                            <option value="SIN_ESTADO">
+                                SIN ESTADO
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-2 d-grid">
 
                         <button
                             type="button"
                             class="btn btn-sm btn-dark rounded-pill"
-                            id="btn_filtrar_brigadistas"
-                        >
+                            id="btn_filtrar_brigadistas">
                             <i class="fas fa-filter"></i>
                             Filtrar
                         </button>
@@ -125,12 +145,21 @@
                     </div>
 
                     <div class="col-12 col-md-6 col-xl-2 d-grid">
+                        <button
+                            type="button"
+                            class="btn btn-sm btn-outline-secondary rounded-pill"
+                            id="btn_limpiar_filtros_brigadistas">
+                            <i class="fas fa-eraser me-1"></i>
+                            Limpiar filtros
+                        </button>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-2 d-grid">
 
                         <button
                             type="button"
                             class="btn btn-sm btn-primary rounded-pill"
-                            id="btn_nuevo_brigadista"
-                        >
+                            id="btn_nuevo_brigadista">
                             <i class="fas fa-user-plus me-1"></i>
                             Nuevo registro
                         </button>
@@ -146,14 +175,12 @@
                 <div class="col-12 col-sm-6 col-xl-3">
                     <div
                         class="card h-100 border-0 shadow-sm
-                               rounded-4"
-                    >
+                               rounded-4">
                         <div class="card-body">
 
                             <div
                                 class="d-flex justify-content-between
-                                       align-items-center"
-                            >
+                                       align-items-center">
                                 <div>
                                     <small class="text-muted">
                                         Total de expedientes
@@ -161,16 +188,14 @@
 
                                     <h4
                                         class="fw-bold mb-0"
-                                        id="total_brigadistas"
-                                    >
+                                        id="total_brigadistas">
                                         0
                                     </h4>
                                 </div>
 
                                 <i
                                     class="fas fa-users fa-2x
-                                           text-primary"
-                                ></i>
+                                           text-primary"></i>
                             </div>
 
                         </div>
@@ -180,14 +205,12 @@
                 <div class="col-12 col-sm-6 col-xl-3">
                     <div
                         class="card h-100 border-0 shadow-sm
-                               rounded-4"
-                    >
+                               rounded-4">
                         <div class="card-body">
 
                             <div
                                 class="d-flex justify-content-between
-                                       align-items-center"
-                            >
+                                       align-items-center">
                                 <div>
                                     <small class="text-muted">
                                         Pendientes
@@ -195,16 +218,14 @@
 
                                     <h4
                                         class="fw-bold mb-0"
-                                        id="total_brigadistas_pendientes"
-                                    >
+                                        id="total_brigadistas_pendientes">
                                         0
                                     </h4>
                                 </div>
 
                                 <i
                                     class="fas fa-clock fa-2x
-                                           text-warning"
-                                ></i>
+                                           text-warning"></i>
                             </div>
 
                         </div>
@@ -214,14 +235,12 @@
                 <div class="col-12 col-sm-6 col-xl-3">
                     <div
                         class="card h-100 border-0 shadow-sm
-                               rounded-4"
-                    >
+                               rounded-4">
                         <div class="card-body">
 
                             <div
                                 class="d-flex justify-content-between
-                                       align-items-center"
-                            >
+                                       align-items-center">
                                 <div>
                                     <small class="text-muted">
                                         Aprobados
@@ -229,16 +248,14 @@
 
                                     <h4
                                         class="fw-bold mb-0"
-                                        id="total_brigadistas_aprobados"
-                                    >
+                                        id="total_brigadistas_aprobados">
                                         0
                                     </h4>
                                 </div>
 
                                 <i
                                     class="fas fa-check-circle fa-2x
-                                           text-success"
-                                ></i>
+                                           text-success"></i>
                             </div>
 
                         </div>
@@ -248,14 +265,12 @@
                 <div class="col-12 col-sm-6 col-xl-3">
                     <div
                         class="card h-100 border-0 shadow-sm
-                               rounded-4"
-                    >
+                               rounded-4">
                         <div class="card-body">
 
                             <div
                                 class="d-flex justify-content-between
-                                       align-items-center"
-                            >
+                                       align-items-center">
                                 <div>
                                     <small class="text-muted">
                                         No aprobados
@@ -263,16 +278,14 @@
 
                                     <h4
                                         class="fw-bold mb-0"
-                                        id="total_brigadistas_no_aprobados"
-                                    >
+                                        id="total_brigadistas_no_aprobados">
                                         0
                                     </h4>
                                 </div>
 
                                 <i
                                     class="fas fa-times-circle fa-2x
-                                           text-danger"
-                                ></i>
+                                           text-danger"></i>
                             </div>
 
                         </div>
@@ -283,16 +296,13 @@
 
             <!-- Tabla de expedientes -->
             <div
-                class="card border-0 shadow-sm rounded-4 overflow-hidden"
-            >
+                class="card border-0 shadow-sm rounded-4 overflow-hidden">
                 <div
                     class="card-header bg-white border-0
-                           px-4 py-3"
-                >
+                           px-4 py-3">
                     <div
                         class="d-flex justify-content-between
-                               align-items-center flex-wrap gap-2"
-                    >
+                               align-items-center flex-wrap gap-2">
                         <div>
                             <h6 class="fw-bold mb-1">
                                 Expedientes registrados
@@ -305,8 +315,7 @@
 
                         <span
                             class="badge bg-primary rounded-pill"
-                            id="badge_total_brigadistas"
-                        >
+                            id="badge_total_brigadistas">
                             0 registros
                         </span>
                     </div>
@@ -316,8 +325,7 @@
 
                     <table
                         class="table table-hover align-middle mb-0"
-                        id="tabla_brigadistas"
-                    >
+                        id="tabla_brigadistas">
                         <thead class="table-dark">
                             <tr>
                                 <th class="px-3 py-3">
@@ -367,12 +375,10 @@
                             <tr>
                                 <td
                                     colspan="10"
-                                    class="text-center text-muted py-5"
-                                >
+                                    class="text-center text-muted py-5">
                                     <i
                                         class="fas fa-inbox
-                                               fa-2x mb-3"
-                                    ></i>
+                                               fa-2x mb-3"></i>
 
                                     <div class="fw-semibold">
                                         No existen registros cargados
@@ -402,8 +408,7 @@
     id="modal_buscar_colaborador"
     tabindex="-1"
     aria-labelledby="titulo_modal_buscar_colaborador"
-    aria-hidden="true"
->
+    aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
 
         <div class="modal-content border-0 shadow rounded-4">
@@ -413,8 +418,7 @@
                 <div>
                     <h5
                         class="modal-title fw-bold"
-                        id="titulo_modal_buscar_colaborador"
-                    >
+                        id="titulo_modal_buscar_colaborador">
                         Nuevo registro de brigadista
                     </h5>
 
@@ -428,8 +432,7 @@
                     type="button"
                     class="btn-close"
                     data-bs-dismiss="modal"
-                    aria-label="Cerrar"
-                ></button>
+                    aria-label="Cerrar"></button>
 
             </div>
 
@@ -442,8 +445,7 @@
 
                         <label
                             for="buscar_colaborador_identificacion"
-                            class="form-label fw-semibold"
-                        >
+                            class="form-label fw-semibold">
                             Número de identificación
                         </label>
 
@@ -460,14 +462,12 @@
                                 maxlength="10"
                                 inputmode="numeric"
                                 autocomplete="off"
-                                placeholder="Ingrese los 10 dígitos"
-                            >
+                                placeholder="Ingrese los 10 dígitos">
 
                             <button
                                 type="button"
                                 class="btn btn-primary px-4"
-                                id="btn_buscar_colaborador_roles"
-                            >
+                                id="btn_buscar_colaborador_roles">
                                 <i class="fas fa-search me-1"></i>
                                 Buscar
                             </button>
@@ -487,20 +487,17 @@
                 <div
                     id="mensaje_busqueda_colaborador"
                     class="d-none"
-                    role="alert"
-                ></div>
+                    role="alert"></div>
 
                 <!-- Resultado de la búsqueda -->
                 <div
                     class="card border-0 shadow-sm rounded-4 d-none"
-                    id="resultado_busqueda_colaborador"
-                >
+                    id="resultado_busqueda_colaborador">
                     <div class="card-body p-4">
 
                         <div
                             class="d-flex justify-content-between
-                                   align-items-start flex-wrap gap-2 mb-4"
-                        >
+                                   align-items-start flex-wrap gap-2 mb-4">
                             <div>
                                 <h6 class="fw-bold mb-1">
                                     Colaborador encontrado
@@ -513,22 +510,19 @@
 
                             <span
                                 class="badge rounded-pill"
-                                id="badge_firma_colaborador"
-                            >
+                                id="badge_firma_colaborador">
                             </span>
                         </div>
 
                         <!-- Valores internos -->
                         <input
                             type="hidden"
-                            id="buscar_referencia_persona"
-                        >
+                            id="buscar_referencia_persona">
 
                         <input
                             type="hidden"
                             id="buscar_tiene_firma"
-                            value="0"
-                        >
+                            value="0">
 
                         <div class="row g-3">
 
@@ -542,8 +536,7 @@
                                     type="text"
                                     class="form-control bg-light"
                                     id="buscar_resultado_identificacion"
-                                    readonly
-                                >
+                                    readonly>
 
                             </div>
 
@@ -557,8 +550,7 @@
                                     type="text"
                                     class="form-control bg-light"
                                     id="buscar_resultado_nombres"
-                                    readonly
-                                >
+                                    readonly>
 
                             </div>
 
@@ -572,8 +564,7 @@
                                     type="text"
                                     class="form-control bg-light"
                                     id="buscar_resultado_cargo"
-                                    readonly
-                                >
+                                    readonly>
 
                             </div>
 
@@ -587,8 +578,7 @@
                                     type="text"
                                     class="form-control bg-light"
                                     id="buscar_resultado_telefono"
-                                    readonly
-                                >
+                                    readonly>
 
                             </div>
 
@@ -597,8 +587,7 @@
                         <!-- Información del expediente actual -->
                         <div
                             class="alert alert-info mt-4 mb-0 d-none"
-                            id="mensaje_expediente_actual"
-                        >
+                            id="mensaje_expediente_actual">
                         </div>
 
                     </div>
@@ -611,16 +600,14 @@
                 <button
                     type="button"
                     class="btn btn-light border rounded-pill px-4"
-                    data-bs-dismiss="modal"
-                >
+                    data-bs-dismiss="modal">
                     Cancelar
                 </button>
 
                 <button
                     type="button"
                     class="btn btn-success rounded-pill px-4 d-none"
-                    id="btn_continuar_nuevo_brigadista"
-                >
+                    id="btn_continuar_nuevo_brigadista">
                     <i class="fas fa-arrow-right me-1"></i>
                     Continuar
                 </button>
@@ -628,8 +615,7 @@
                 <button
                     type="button"
                     class="btn btn-primary rounded-pill px-4 d-none"
-                    id="btn_abrir_expediente_actual"
-                >
+                    id="btn_abrir_expediente_actual">
                     <i class="fas fa-folder-open me-1"></i>
                     Abrir expediente
                 </button>

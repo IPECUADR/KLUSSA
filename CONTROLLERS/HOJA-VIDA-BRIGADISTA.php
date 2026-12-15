@@ -48,6 +48,20 @@ if (!in_array($rol, $rolesPermitidos, true)) {
 }
 
 /*
+ * Configurar la navegación específica del módulo.
+ */
+$moduloNavegacion = 'emergencias';
+
+$tituloPagina =
+    'KLUSSA | Hoja de Vida del Brigadista';
+
+$tituloModulo =
+    'Gestión de Respuesta ante Emergencias';
+
+$seccionEmergenciasActual =
+    'hoja_vida_brigadista';
+
+/*
  * Cargar la interfaz del submódulo.
  */
 require_once('../TEMP-RES/header.php');

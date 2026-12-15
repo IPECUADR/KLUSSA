@@ -386,20 +386,27 @@ function copiarFirmaHistorica(
     }
 
 
-    $rutaFisicaCopiada =
+    $rutaDestinoFirma =
         $directorioVersionCreado .
         DIRECTORY_SEPARATOR .
         $nombreDestino;
 
+    if (file_exists($rutaDestinoFirma)) {
+        throw new RuntimeException(
+            'Ya existe una firma histórica para esta versión.'
+        );
+    }
+
+    $rutaFisicaCopiada = $rutaDestinoFirma;
+
     if (
-        file_exists($rutaFisicaCopiada) ||
         !copy(
             $rutaOrigenReal,
             $rutaFisicaCopiada
         )
     ) {
         throw new RuntimeException(
-            'No fue posible copiar la firma del trabajador.'
+            'No fue posible copiar la firma histórica.'
         );
     }
 
@@ -561,7 +568,7 @@ if (
 if (
     $numeroVersionEditar === false ||
     $numeroVersionEditar === null ||
-    $numeroVersionEditar < 1
+    $numeroVersionEditar < 0
 ) {
     responderJson(
         true,
@@ -597,6 +604,26 @@ $identificacion = trim(
         $datos['identificacion'] ?? ''
     )
 );
+
+$telefonoContacto = trim(
+    (string) (
+        $datos['telefono_contacto'] ?? ''
+    )
+);
+
+if (
+    !preg_match(
+        '/^[0-9]{7,15}$/',
+        $telefonoContacto
+    )
+) {
+    responderJson(
+        true,
+        'Ingrese un teléfono de contacto válido de 7 a 15 dígitos.',
+        array(),
+        400
+    );
+}
 
 $idAreaTrabajo = (int) (
     $datos['FK_area_trabajo'] ?? 0
@@ -1033,10 +1060,6 @@ $cargoActual = trim(
     (string) $persona['cargo_cg']
 );
 
-$telefonoContacto = trim(
-    (string) $persona['telf_p']
-);
-
 $referenciaFirma = trim(
     (string) (
         $persona['firm_p'] ?? ''
@@ -1048,11 +1071,7 @@ $referenciaFirma = trim(
  */
 if (
     $nombresCompletos === '' ||
-    $cargoActual === '' ||
-    !preg_match(
-        '/^[0-9]{7,15}$/',
-        $telefonoContacto
-    )
+    $cargoActual === ''
 ) {
     cerrarConexiones(
         $conRoles,
@@ -1796,7 +1815,7 @@ try {
         $firmaHse = copiarFirmaHistorica(
             $referenciaFirmaHse,
             $identificacion,
-            1,
+            (int) $numeroVersionEditar,
             $rutaFirmasRoles,
             $rutaArchivosBrigadistas,
             $rutaFisicaFirmaHseCopiada,

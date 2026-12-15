@@ -61,6 +61,122 @@ mysqli_set_charset(
     'utf8mb4'
 );
 
+$busqueda = trim((string) ($_GET['busqueda'] ?? ''));
+$idArea = trim((string) ($_GET['area'] ?? ''));
+$idRol = trim((string) ($_GET['rol'] ?? ''));
+$idExpediente = trim((string) ($_GET['expediente'] ?? ''));
+$idParticipacion = trim((string) ($_GET['participacion'] ?? ''));
+$estadoOperativo = strtoupper(
+    trim((string) ($_GET['operativo'] ?? ''))
+);
+
+$idsFiltros = array(
+    'area' => $idArea,
+    'rol' => $idRol,
+    'expediente' => $idExpediente,
+    'participacion' => $idParticipacion
+);
+
+foreach ($idsFiltros as $nombreFiltro => $valorFiltro) {
+    if (
+        $valorFiltro !== '' &&
+        (
+            !ctype_digit($valorFiltro) ||
+            (int) $valorFiltro <= 0
+        )
+    ) {
+        http_response_code(400);
+        echo json_encode(
+            array(
+                'err' => true,
+                'mensaje' => 'El filtro ' . $nombreFiltro . ' no es válido.'
+            ),
+            JSON_UNESCAPED_UNICODE
+        );
+        mysqli_close($conBrigadistas);
+        exit();
+    }
+}
+
+if (
+    !in_array(
+        $estadoOperativo,
+        array('', 'ACTIVO', 'PASIVO', 'SIN_ESTADO'),
+        true
+    )
+) {
+    http_response_code(400);
+    echo json_encode(
+        array(
+            'err' => true,
+            'mensaje' => 'El estado operativo solicitado no es válido.'
+        ),
+        JSON_UNESCAPED_UNICODE
+    );
+    mysqli_close($conBrigadistas);
+    exit();
+}
+
+$condiciones = array(
+    'b.es_version_actual = 1'
+);
+
+$tiposParametros = '';
+$valoresParametros = array();
+
+if ($busqueda !== '') {
+    $condiciones[] = "(
+        b.identificacion LIKE ?
+        OR b.nombres_completos LIKE ?
+    )";
+
+    $valorBusqueda = '%' . $busqueda . '%';
+
+    $tiposParametros .= 'ss';
+    $valoresParametros[] = $valorBusqueda;
+    $valoresParametros[] = $valorBusqueda;
+}
+
+if ($idArea !== '') {
+    $condiciones[] = 'b.FK_area_trabajo = ?';
+    $tiposParametros .= 'i';
+    $valoresParametros[] = (int) $idArea;
+}
+
+if ($idRol !== '') {
+    $condiciones[] = 'b.FK_rol_brigada = ?';
+    $tiposParametros .= 'i';
+    $valoresParametros[] = (int) $idRol;
+}
+
+if ($idExpediente !== '') {
+    $condiciones[] = 'b.FK_estado_expediente = ?';
+    $tiposParametros .= 'i';
+    $valoresParametros[] = (int) $idExpediente;
+}
+
+if ($idParticipacion !== '') {
+    $condiciones[] = 'vh.FK_estado_participacion = ?';
+    $tiposParametros .= 'i';
+    $valoresParametros[] = (int) $idParticipacion;
+}
+
+if ($estadoOperativo === 'ACTIVO' || $estadoOperativo === 'PASIVO') {
+    $condiciones[] = 'eo.codigo_estado = ?';
+    $tiposParametros .= 's';
+    $valoresParametros[] = $estadoOperativo;
+}
+
+if ($estadoOperativo === 'SIN_ESTADO') {
+    $condiciones[] = 'ho.PK_estado_operativo_historial IS NULL';
+}
+
+$whereFiltros = implode(
+    ' AND ',
+    $condiciones
+);
+
+
 $sql = "
     SELECT
         b.PK_brigadista AS id,
@@ -101,22 +217,70 @@ $sql = "
     LEFT JOIN cat_estado_operativo_brigadista AS eo
     ON eo.PK_estado_operativo =
         ho.FK_estado_operativo
-WHERE b.es_version_actual = 1
+WHERE {$whereFiltros}
     ORDER BY
         b.fc_creacion DESC,
         b.PK_brigadista DESC
 ";
 
-$resultado = mysqli_query(
+$stmtListado = mysqli_prepare(
     $conBrigadistas,
     $sql
 );
 
-if (!$resultado) {
+if (!$stmtListado) {
     error_log(
-        'Error al listar brigadistas: ' .
+        'Error al preparar listado: ' .
             mysqli_error($conBrigadistas)
     );
+
+    http_response_code(500);
+
+    echo json_encode(
+        array(
+            'err' => true,
+            'mensaje' => 'No fue posible preparar el listado.'
+        ),
+        JSON_UNESCAPED_UNICODE
+    );
+
+    mysqli_close($conBrigadistas);
+    exit();
+}
+
+if ($tiposParametros !== '') {
+    $vinculado = mysqli_stmt_bind_param(
+        $stmtListado,
+        $tiposParametros,
+        ...$valoresParametros
+    );
+
+    if (!$vinculado) {
+        mysqli_stmt_close($stmtListado);
+        mysqli_close($conBrigadistas);
+
+        http_response_code(500);
+
+        echo json_encode(
+            array(
+                'err' => true,
+                'mensaje' => 'No fue posible preparar los filtros.'
+            ),
+            JSON_UNESCAPED_UNICODE
+        );
+
+        exit();
+    }
+}
+
+if (!mysqli_stmt_execute($stmtListado)) {
+    error_log(
+        'Error al ejecutar listado: ' .
+            mysqli_stmt_error($stmtListado)
+    );
+
+    mysqli_stmt_close($stmtListado);
+    mysqli_close($conBrigadistas);
 
     http_response_code(500);
 
@@ -128,10 +292,29 @@ if (!$resultado) {
         JSON_UNESCAPED_UNICODE
     );
 
-    mysqli_close($conBrigadistas);
     exit();
 }
 
+$resultado = mysqli_stmt_get_result(
+    $stmtListado
+);
+
+if ($resultado === false) {
+    mysqli_stmt_close($stmtListado);
+    mysqli_close($conBrigadistas);
+
+    http_response_code(500);
+
+    echo json_encode(
+        array(
+            'err' => true,
+            'mensaje' => 'No fue posible obtener los expedientes.'
+        ),
+        JSON_UNESCAPED_UNICODE
+    );
+
+    exit();
+}
 $registros = array();
 
 while ($fila = mysqli_fetch_assoc($resultado)) {
@@ -160,6 +343,8 @@ while ($fila = mysqli_fetch_assoc($resultado)) {
 }
 
 mysqli_free_result($resultado);
+
+mysqli_stmt_close($stmtListado);
 
 $sqlResumen = "
     SELECT

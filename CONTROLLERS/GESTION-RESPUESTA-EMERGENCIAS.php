@@ -55,6 +55,20 @@ if (!in_array($rol, $rolesPermitidos, true)) {
 }
 
 /*
+ * Configurar la navegación específica del módulo.
+ */
+$moduloNavegacion = 'emergencias';
+
+$tituloPagina =
+    'KLUSSA | Gestión de Respuesta ante Emergencias';
+
+$tituloModulo =
+    'Gestión de Respuesta ante Emergencias';
+
+$seccionEmergenciasActual =
+    'inicio';
+
+/*
  * Cargar plantilla principal del módulo.
  */
 require_once('../TEMP-RES/header.php');

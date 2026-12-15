@@ -540,6 +540,26 @@ $identificacion = trim(
     )
 );
 
+$telefonoContacto = trim(
+    (string) (
+        $datos['telefono_contacto'] ?? ''
+    )
+);
+
+if (
+    !preg_match(
+        '/^[0-9]{7,15}$/',
+        $telefonoContacto
+    )
+) {
+    responderJson(
+        true,
+        'Ingrese un teléfono de contacto válido de 7 a 15 dígitos.',
+        array(),
+        400
+    );
+}
+
 $idAreaTrabajo = (int) (
     $datos['FK_area_trabajo'] ?? 0
 );
@@ -975,10 +995,6 @@ $cargoActual = trim(
     (string) $persona['cargo_cg']
 );
 
-$telefonoContacto = trim(
-    (string) $persona['telf_p']
-);
-
 $referenciaFirma = trim(
     (string) (
         $persona['firm_p'] ?? ''
@@ -990,11 +1006,7 @@ $referenciaFirma = trim(
  */
 if (
     $nombresCompletos === '' ||
-    $cargoActual === '' ||
-    !preg_match(
-        '/^[0-9]{7,15}$/',
-        $telefonoContacto
-    )
+    $cargoActual === ''
 ) {
     cerrarConexiones(
         $conRoles,
@@ -1613,7 +1625,7 @@ try {
         $firmaTrabajador = copiarFirmaHistorica(
             $referenciaFirma,
             $identificacion,
-            1,
+            0,
             $rutaFirmasRoles,
             $rutaArchivosBrigadistas,
             $rutaFisicaFirmaCopiada,
@@ -1633,7 +1645,7 @@ try {
         $firmaHse = copiarFirmaHistorica(
             $referenciaFirmaHse,
             $identificacion,
-            1,
+            0,
             $rutaFirmasRoles,
             $rutaArchivosBrigadistas,
             $rutaFisicaFirmaHseCopiada,
@@ -1675,7 +1687,7 @@ try {
             usuario_creacion
         ) VALUES (
             ?,
-            1,
+            0,
             ?,
             1,
             NULL,
@@ -1977,7 +1989,7 @@ try {
 
     $detalleAuditoria =
 
-        'Creación de la versión 1 del expediente.';
+        'Creación de la versión 0 del expediente.';
 
     /*
      * Insertar auditoría.
@@ -2312,7 +2324,7 @@ try {
                 'modo_prueba' =>
                 true,
                 'numero_version' =>
-                1,
+                0,
                 'estado' =>
                 $nombreEstadoExpediente,
                 'estado_participacion' =>
@@ -2356,7 +2368,7 @@ try {
             'id_brigadista' =>
             $idBrigadista,
             'numero_version' =>
-            1,
+            0,
             'estado' =>
             $nombreEstadoExpediente,
             'estado_participacion' =>

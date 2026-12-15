@@ -350,20 +350,27 @@ function copiarFirmaHistorica(
     }
 
 
-    $rutaFisicaCopiada =
+    $rutaDestinoFirma =
         $directorioVersionCreado .
         DIRECTORY_SEPARATOR .
         $nombreDestino;
 
+    if (file_exists($rutaDestinoFirma)) {
+        throw new RuntimeException(
+            'Ya existe una firma histórica para esta versión.'
+        );
+    }
+
+    $rutaFisicaCopiada = $rutaDestinoFirma;
+
     if (
-        file_exists($rutaFisicaCopiada) ||
         !copy(
             $rutaOrigenReal,
             $rutaFisicaCopiada
         )
     ) {
         throw new RuntimeException(
-            'No fue posible copiar la firma del trabajador.'
+            'No fue posible copiar la firma histórica.'
         );
     }
 
@@ -769,7 +776,7 @@ try {
     if (
         $referenciaPersona === '' ||
         $identificacion === '' ||
-        $numeroVersionActual < 1
+        $numeroVersionActual < 0
     ) {
         throw new DomainException(
             'Los datos del expediente base están incompletos.'

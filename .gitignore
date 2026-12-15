@@ -6,3 +6,11 @@
 /CONFIG/sys.salud.php
 /DATABASE/conexion.php
 /DATABASE/data.php
+
+# Configuraciones locales del módulo de Brigadistas
+/CONFIG/sys.brigadistas.php
+/CONFIG/sys.roles.php
+/CONFIG/sys.brigadistas.archivos.php
+
+# Archivos históricos generados por Brigadistas
+/FILES/BRIGADISTAS/

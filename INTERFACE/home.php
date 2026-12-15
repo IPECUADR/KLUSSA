@@ -15,6 +15,7 @@
 
 
                       <div class="row  text-uppercase" id="desechos_klussa">  </div>
+                      <div class="row  text-uppercase" id="emergencias_klussa">  </div>
 
                      <div class="row  text-uppercase" id="salud_klussa">  </div>
 
